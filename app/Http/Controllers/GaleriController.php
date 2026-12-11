@@ -33,7 +33,7 @@ class GaleriController extends Controller
         unset($validated['gambar']);
 
         if ($request->hasFile('gambar')) {
-            $folder = public_path('images/galeri');
+            $folder = public_path('images/uploads/galeri');
 
             if (!is_dir($folder)) {
                 mkdir($folder, 0755, true);

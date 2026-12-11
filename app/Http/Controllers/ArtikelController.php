@@ -53,7 +53,7 @@ class ArtikelController extends Controller
         unset($validated['gambar']);
 
         if ($request->hasFile('gambar')) {
-            $folder = public_path('images/artikel');
+            $folder = public_path('images/uploads/artikel');
 
             if (!is_dir($folder)) {
                 mkdir($folder, 0755, true);
@@ -64,7 +64,7 @@ class ArtikelController extends Controller
 
             $request->file('gambar')->move($folder, $namaGambar);
 
-            $validated['gambar'] = 'images/artikel/' . $namaGambar;
+            $validated['gambar'] = 'images/uploads/artikel/' . $namaGambar;
         }
 
         Artikel::create($validated);

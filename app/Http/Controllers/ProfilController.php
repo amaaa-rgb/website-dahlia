@@ -36,7 +36,7 @@ class ProfilController extends Controller
         unset($validated['gambar']);
 
         if ($request->hasFile('gambar')) {
-            $folder = public_path('images/profil');
+            $folder = public_path('images/uploads/profil');
 
             if (!is_dir($folder)) {
                 mkdir($folder, 0755, true);
@@ -45,7 +45,7 @@ class ProfilController extends Controller
             $namaGambar = Str::uuid() . '.' . $request->file('gambar')->extension();
             $request->file('gambar')->move($folder, $namaGambar);
 
-            $validated['gambar'] = 'images/profil/' . $namaGambar;
+            $validated['gambar'] = 'images/uploads/profil/' . $namaGambar;
         }
 
         Profil::create($validated);
